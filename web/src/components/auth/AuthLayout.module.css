@@ -1,0 +1,46 @@
+.layout {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.brand {
+  padding: var(--space-5);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 1.75rem;
+}
+
+.main {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: var(--space-7) var(--space-5);
+}
+
+.content {
+  width: 100%;
+  max-width: 25rem;
+}
+
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: 1fr;
+  }
+
+  .brand {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-7);
+    /* Panel 5/12 genişlikte; yazı paneli kenardan kenara doldurur. */
+    font-size: clamp(5rem, 11vw, 13rem);
+  }
+
+  .main {
+    align-items: center;
+  }
+}
