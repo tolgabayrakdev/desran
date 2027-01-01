@@ -1,0 +1,49 @@
+/*
+ * Uygulamanın tasarım token'ları. Bileşenlerde sabit renk, font veya köşe
+ * değeri yazılmaz; hepsi buradan okunur.
+ */
+:root {
+  /* Primary: koyu petrol. Ana butonlar, linkler, marka yüzeyleri. */
+  --color-primary: #123c3a;
+  --color-primary-hover: #0b2b2a;
+  --color-on-primary: #ffffff;
+
+  /* Secondary: bakır. Odak halkası ve küçük vurgular; geniş yüzeyde kullanılmaz. */
+  --color-secondary: #a85a2c;
+  --color-secondary-light: #d08a5c; /* primary zemin üzerinde */
+
+  /* Nötrler */
+  --color-bg: #ffffff;
+  --color-text: #14201f;
+  --color-text-muted: #56635f;
+  --color-border: #d5dcda;
+  --color-border-strong: #7c8a86; /* form alanı kenarlığı */
+
+  /* Durum */
+  --color-danger: #b3261e;
+  --color-danger-bg: #fcf1f0;
+
+  /* Tipografi */
+  --font-sans: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-xl: 2rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Boşluk */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Köşe: neredeyse düz. Tüm uygulamada tek değer. */
+  --radius: 2px;
+
+  --control-height: 3rem;
+  --transition: 140ms ease-out;
+}

@@ -1,0 +1,71 @@
+.loader {
+  --size: 0.375rem;
+  --track: 2.5rem;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--track);
+  height: var(--size);
+}
+
+/* Çizgi */
+.loader::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+/* Kare */
+.loader::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  background: currentColor;
+  animation: slide 700ms cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+
+/* Hızlı yüklemelerde yanıp sönmesin diye kısa bir gecikmeyle belirir. */
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 20rem;
+  color: var(--color-secondary);
+  animation: appear 200ms ease-out 150ms both;
+}
+
+.page .loader {
+  --size: 0.625rem;
+  --track: 5rem;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(calc(var(--track) - var(--size)));
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader::after {
+    left: calc(50% - var(--size) / 2);
+    animation: pulse 1s ease-in-out infinite alternate;
+  }
+}

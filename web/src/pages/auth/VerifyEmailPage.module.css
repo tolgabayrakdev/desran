@@ -1,0 +1,6 @@
+.resend {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
