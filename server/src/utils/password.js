@@ -5,8 +5,7 @@ const scrypt = promisify(scryptCallback);
 const KEY_LENGTH = 32;
 const OPTIONS = { N: 2 ** 16, r: 8, p: 2, maxmem: 128 * 1024 * 1024 };
 
-const derive = (password, salt) =>
-  scrypt(password.normalize('NFKC'), salt, KEY_LENGTH, OPTIONS);
+const derive = (password, salt) => scrypt(password.normalize('NFKC'), salt, KEY_LENGTH, OPTIONS);
 
 export const hashPassword = async (password) => {
   const salt = randomBytes(16);

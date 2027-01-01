@@ -74,11 +74,9 @@ export const register = async ({ name, email, password }) => {
     passwordHash: await hashPassword(password),
   });
   if (!user) {
-    throw new ApiError(
-      409,
-      'Bu e-posta ile bir hesap zaten var. Giriş yap veya şifreni sıfırla.',
-      { code: 'EMAIL_TAKEN' },
-    );
+    throw new ApiError(409, 'Bu e-posta ile bir hesap zaten var. Giriş yap veya şifreni sıfırla.', {
+      code: 'EMAIL_TAKEN',
+    });
   }
 
   try {
