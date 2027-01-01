@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router'
 import { AuthFooter, AuthForm, AuthHeader } from '../../components/auth/AuthForm'
+import { Alert } from '../../components/ui/Alert'
 import { TextField } from '../../components/ui/TextField'
 import { useAuth } from '../../hooks/useAuth'
 import { useForm } from '../../hooks/useForm'
@@ -9,7 +10,7 @@ import { login } from '../../services/auth'
 
 export function LoginPage() {
   const navigate = useNavigate()
-  const { startSession } = useAuth()
+  const { startSession, sessionExpired } = useAuth()
   const { field, handleSubmit, submitting, formError } = useForm({
     initialValues: { email: '', password: '' },
     validate: ({ email, password }) => ({
@@ -40,6 +41,9 @@ export function LoginPage() {
         submittingLabel="Giriş yapılıyor…"
         error={formError}
       >
+        {sessionExpired && !formError && (
+          <Alert tone="info">Oturumun sona erdi. Tekrar giriş yap.</Alert>
+        )}
         <TextField
           {...field('email')}
           label="E-posta"

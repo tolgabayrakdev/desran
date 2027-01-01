@@ -1,12 +1,10 @@
-import { Suspense } from 'react'
-import { Link, Outlet, useLocation } from 'react-router'
+import { Link, Outlet } from 'react-router'
 import { useAuth } from '../../hooks/useAuth'
-import { PageLoader } from '../ui/Loader'
+import { PageBoundary } from '../layout/PageBoundary'
 import { Wordmark } from '../ui/Wordmark'
 import styles from './AppLayout.module.css'
 
 export function AppLayout() {
-  const { pathname } = useLocation()
   const { logout } = useAuth()
 
   return (
@@ -20,9 +18,9 @@ export function AppLayout() {
         </button>
       </header>
       <main className={styles.main}>
-        <Suspense key={pathname} fallback={<PageLoader />}>
+        <PageBoundary>
           <Outlet />
-        </Suspense>
+        </PageBoundary>
       </main>
     </>
   )
