@@ -19,6 +19,16 @@ export class ApiError extends Error {
   }
 }
 
+let sessionExpiredListener: (() => void) | undefined
+
+/** Sunucu oturumu reddettiğinde çağrılır. Aboneliği bırakan fonksiyonu döner. */
+export function onSessionExpired(listener: () => void) {
+  sessionExpiredListener = listener
+  return () => {
+    if (sessionExpiredListener === listener) sessionExpiredListener = undefined
+  }
+}
+
 type ApiResponse<T> = {
   success: boolean
   data?: T
@@ -47,6 +57,11 @@ export async function api<T = undefined>(
 
   const result = (await response.json().catch(() => null)) as ApiResponse<T> | null
   if (!response.ok || !result?.success) {
+    // Geç gelen eski bir yanıt, bu sırada açılmış yeni oturumu kapatmamalı.
+    if (result?.code === 'SESSION_INVALID' && token === tokenStore.get()) {
+      tokenStore.clear()
+      sessionExpiredListener?.()
+    }
     throw new ApiError(
       result?.message ?? 'Sunucuya ulaşılamıyor. Biraz sonra tekrar dene.',
       response.status,

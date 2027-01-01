@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react'
 import styles from './Alert.module.css'
 
-export function Alert({ children }: { children: ReactNode }) {
+type AlertProps = { tone?: 'danger' | 'info'; children: ReactNode }
+
+export function Alert({ tone = 'danger', children }: AlertProps) {
   return (
-    <p role="alert" className={styles.alert}>
+    <p
+      role={tone === 'danger' ? 'alert' : 'status'}
+      className={`${styles.alert} ${styles[tone]}`}
+    >
       {children}
     </p>
   )

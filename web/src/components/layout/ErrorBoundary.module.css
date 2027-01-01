@@ -1,0 +1,17 @@
+.screen {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 25rem;
+}
+
+.screen p {
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.fullPage {
+  min-height: 100svh;
+  align-content: center;
+  margin: 0 auto;
+  padding: var(--space-5);
+}

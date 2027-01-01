@@ -5,6 +5,8 @@ type AuthContextValue = {
   user: User | null
   /** Sayfa açılışında kayıtlı oturum kontrol edilirken true. */
   checking: boolean
+  /** Oturum kullanıcı çıkış yapmadan bittiyse true; giriş ekranı bunu açıklar. */
+  sessionExpired: boolean
   startSession: (session: Session) => void
   logout: () => void
 }
