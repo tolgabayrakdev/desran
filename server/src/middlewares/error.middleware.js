@@ -16,5 +16,6 @@ export const errorHandler = (err, req, res, next) => {
   res.status(statusCode).json({
     success: false,
     message: isExpected ? err.message : 'Sunucu hatası',
+    ...(err instanceof ApiError && err.code ? { code: err.code } : {}),
   });
 };

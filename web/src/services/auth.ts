@@ -1,28 +1,30 @@
-/*
- * GEÇİCİ: backend auth endpoint'leri hazır olunca bu fonksiyonların içi gerçek
- * isteklerle değiştirilecek. Ekranlar yalnızca bu imzaları bilir.
- */
-export type LoginInput = { email: string; password: string }
-export type RegisterInput = { name: string; email: string; password: string }
-export type ForgotPasswordInput = { email: string }
+import { api } from './api'
 
-const NOT_CONNECTED = 'Sunucu bağlantısı henüz kurulmadı.'
+export type User = { id: string; name: string; email: string }
+export type Session = { token: string; user: User }
 
-const delay = () => new Promise((resolve) => setTimeout(resolve, 600))
+const post = <T = undefined>(path: string, body: unknown) =>
+  api<T>(`/auth${path}`, { method: 'POST', body })
 
-export async function login(_input: LoginInput): Promise<void> {
-  await delay()
-  throw new Error(NOT_CONNECTED)
-}
+export const register = (input: {
+  name: string
+  email: string
+  password: string
+}) => post('/register', input)
 
-export async function register(_input: RegisterInput): Promise<void> {
-  await delay()
-  throw new Error(NOT_CONNECTED)
-}
+export const login = (input: { email: string; password: string }) =>
+  post<Session>('/login', input)
 
-/** E-posta göndermez; onay ekranı görülebilsin diye başarılı döner. */
-export async function requestPasswordReset(
-  _input: ForgotPasswordInput,
-): Promise<void> {
-  await delay()
-}
+export const verifyEmail = (input: { email: string; code: string }) =>
+  post<Session>('/verify-email', input)
+
+export const resendCode = (input: { email: string }) =>
+  post('/resend-code', input)
+
+export const requestPasswordReset = (input: { email: string }) =>
+  post('/forgot-password', input)
+
+export const resetPassword = (input: { token: string; password: string }) =>
+  post('/reset-password', input)
+
+export const fetchMe = () => api<{ user: User }>('/auth/me')

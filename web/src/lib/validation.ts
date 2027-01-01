@@ -15,3 +15,9 @@ export function validateNewPassword(value: string): string | undefined {
     return `Şifre en az ${PASSWORD_MIN_LENGTH} karakter olmalı.`
   }
 }
+
+export function validateCode(value: string): string | undefined {
+  if (!/^\d{6}$/.test(value.replace(/\s/g, ''))) {
+    return 'E-postadaki 6 haneli kodu gir.'
+  }
+}

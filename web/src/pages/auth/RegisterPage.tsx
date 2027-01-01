@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { AuthFooter, AuthForm, AuthHeader } from '../../components/auth/AuthForm'
 import { TextField } from '../../components/ui/TextField'
 import { useForm } from '../../hooks/useForm'
@@ -10,6 +10,7 @@ import {
 import { register } from '../../services/auth'
 
 export function RegisterPage() {
+  const navigate = useNavigate()
   const { field, handleSubmit, submitting, formError } = useForm({
     initialValues: { name: '', email: '', password: '' },
     validate: ({ name, email, password }) => ({
@@ -17,8 +18,15 @@ export function RegisterPage() {
       email: validateEmail(email),
       password: validateNewPassword(password),
     }),
-    onSubmit: ({ name, email, password }) =>
-      register({ name: name.trim(), email: email.trim(), password }),
+    onSubmit: async (values) => {
+      const email = values.email.trim()
+      await register({
+        name: values.name.trim(),
+        email,
+        password: values.password,
+      })
+      await navigate('/verify-email', { state: { email } })
+    },
   })
 
   return (

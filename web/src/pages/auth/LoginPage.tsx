@@ -1,18 +1,32 @@
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { AuthFooter, AuthForm, AuthHeader } from '../../components/auth/AuthForm'
 import { TextField } from '../../components/ui/TextField'
+import { useAuth } from '../../hooks/useAuth'
 import { useForm } from '../../hooks/useForm'
 import { validateEmail } from '../../lib/validation'
+import { ApiError } from '../../services/api'
 import { login } from '../../services/auth'
 
 export function LoginPage() {
+  const navigate = useNavigate()
+  const { startSession } = useAuth()
   const { field, handleSubmit, submitting, formError } = useForm({
     initialValues: { email: '', password: '' },
     validate: ({ email, password }) => ({
       email: validateEmail(email),
       password: password ? undefined : 'Şifreni gir.',
     }),
-    onSubmit: ({ email, password }) => login({ email: email.trim(), password }),
+    onSubmit: async (values) => {
+      const email = values.email.trim()
+      try {
+        startSession(await login({ email, password: values.password }))
+      } catch (error) {
+        if (!(error instanceof ApiError) || error.code !== 'EMAIL_NOT_VERIFIED') {
+          throw error
+        }
+        await navigate('/verify-email', { state: { email } })
+      }
+    },
   })
 
   return (

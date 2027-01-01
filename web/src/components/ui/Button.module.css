@@ -1,4 +1,8 @@
 .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
   width: 100%;
   min-height: var(--control-height);
   padding: 0 var(--space-5);
@@ -12,7 +16,7 @@
 }
 
 .button:disabled {
-  opacity: 0.6;
+  opacity: 0.75;
   cursor: default;
 }
 
